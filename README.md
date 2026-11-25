@@ -188,6 +188,18 @@ The iDN host's `secure-boot` aspect creates the Secure Boot keys on its first bo
 
 If the TPM ever refuses, after a dbx or firmware update or with Secure Boot off, the passphrase prompt is back. Answer it on the console or over SSH, then repeat step 3 with `--wipe-slot=tpm2` added.
 
+## Rehearse in a VM
+
+`nix run .#vm` starts a local target to rehearse the steps above on: QEMU with Secure Boot firmware in setup mode (no keys enrolled), a software TPM and two disks (`/dev/disk/by-id/virtio-main` and `virtio-data`), booting a NixOS installer that already lets in the keys from `access.nix` as root. It prints the forwarded SSH ports:
+
+```console
+$ nix run .#vm
+vm: ssh -p 10022 root@127.0.0.1 (installer and installed system)
+vm: ssh -p 10023 root@127.0.0.1 (initrd unlock)
+```
+
+Point nixos-anywhere at it with `--target-host root@127.0.0.1 --ssh-port <port>`. The disks, firmware variables and TPM state live in `./vm-state/` under the directory you start it from, so the install and the enrolled keys survive a restart; delete that directory to start over. Extra arguments go to QEMU, for example `nix run .#vm -- -display none`.
+
 ## AI Notice
 
 The idea and the initial design of the work presented here are my own. However, I was assisted by Claude in catching mistakes and working through the trickier parts as I'm learning this.
