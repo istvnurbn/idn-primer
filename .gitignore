@@ -34,3 +34,6 @@ result-*
 
 # Zed project-local overrides
 .zed/
+
+# nix run .#vm state: disks, firmware variables, TPM
+vm-state/

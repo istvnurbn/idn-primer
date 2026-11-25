@@ -36,6 +36,8 @@
   in {
     formatter = forAllSystems (system: treefmt.${system}.config.build.wrapper);
     checks = forAllSystems (system: {formatting = treefmt.${system}.config.build.check self;});
+    # nix run .#vm: a local rehearsal machine (see vm.nix)
+    apps.x86_64-linux.vm = import ./vm.nix {inherit nixpkgs;};
     # x86_64 Hetzner cloud servers
     nixosConfigurations.hetzner-cloud = hetzner "x86_64-linux";
 
