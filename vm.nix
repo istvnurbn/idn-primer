@@ -34,9 +34,10 @@
     name = "vm";
     runtimeInputs = [pkgs.coreutils];
     text = ''
-      # Nix binaries find their libraries by RPATH; a session-wide
-      # LD_LIBRARY_PATH (vermilion sets one for alsa-lib) makes QEMU load
-      # libraries built against another glibc
+      # Nix binaries find their libraries by RPATH. An inherited
+      # LD_LIBRARY_PATH makes QEMU load libraries built against another glibc:
+      # nixpkgs' claude-code wrapper puts unstable's alsa-lib there for every
+      # program Claude Code starts
       unset LD_LIBRARY_PATH
       state="$PWD/vm-state"
       mkdir -p "$state/tpm"
