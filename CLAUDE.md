@@ -33,7 +33,7 @@ Set them in `flake.nix` and `disk-config.nix` before an install. Afterwards: `gi
 | Host | Configuration | Disks | Switches | `swapSize` | Also |
 | --- | --- | --- | --- | --- | --- |
 | vermilion (NC-01) | `generic` | `nvme-CT1000T710SSD8_2536530B906D`, data `nvme-CT2000T710SSD8_2532525EB150` | impermanence, luks, data | `48G` | the Nyx cache line (its kernel is only in Nyx's cache); keep its SSH host keys through `extra/` |
-| semaphore (MIGRATION.md 0.3) | `hetzner-cloud` | `/dev/sda` | impermanence, luks | `4G` | the IPv6 line, `2a01:4f8:1c1e:96aa::1/64` |
+| semaphore | `hetzner-cloud` | `/dev/sda` | impermanence, luks | `4G` | the IPv6 line, `2a01:4f8:1c1e:96aa::1/64` |
 | parallax (MIGRATION.md 0.3) | `generic` | `nvme-KINGSTON_OM8PGP4512Q-A0_50026B73828A0217`, data `ata-Samsung_SSD_870_EVO_4TB_S758NX0Y105147W` | impermanence, luks, data | `8G` | `--generate-hardware-config`; keep `igc` for the initrd's SSH |
 
 ## The install, as README.md lays it out
@@ -47,7 +47,7 @@ Set them in `flake.nix` and `disk-config.nix` before an install. Afterwards: `gi
 
 ## Working here
 
-- `nix fmt` (treefmt with alejandra); a Claude Code hook runs it after every Edit and Write. Dependabot updates the inputs. nixpkgs follows `nixos-26.05`, matching iDN's stable release.
+- `nix fmt` (treefmt with alejandra); a Claude Code hook runs it after every Edit and Write. Dependabot updates the inputs. nixpkgs follows `nixos-26.05`, behind iDN's stable 26.11 (NC-24).
 - `nix flake check` fails today: every configuration throws until a hostname and a disk are set (NC-24). Check formatting with `nix build .#checks.x86_64-linux.formatting`.
 - Work in `~/Projects/idn-primer`. The clone in `~/Projects/move_to_idn/idn-primer` is a read-only reference for the migration docs.
 
