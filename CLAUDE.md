@@ -47,7 +47,7 @@ Set them in `flake.nix` and `disk-config.nix` before an install. Afterwards: `gi
 
 ## Working here
 
-- `nix fmt` (treefmt with alejandra); a Claude Code hook runs it after every Edit and Write. Dependabot updates the inputs. nixpkgs follows `nixos-26.05`, behind iDN's stable 26.11 (NC-24).
+- `nix fmt` (treefmt with alejandra); a Claude Code hook runs it after every Edit and Write. Dependabot updates the inputs. nixpkgs follows `nixos-26.11`, iDN's stable.
 - `nix flake check` fails today: every configuration throws until a hostname and a disk are set (NC-24). Check formatting with `nix build .#checks.x86_64-linux.formatting`.
 - Work in `~/Projects/idn-primer`. The clone in `~/Projects/move_to_idn/idn-primer` is a read-only reference for the migration docs.
 
