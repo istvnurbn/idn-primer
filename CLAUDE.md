@@ -7,10 +7,10 @@ nixos-anywhere templates that install a minimal NixOS onto a new machine; [iDN](
 | File | What |
 | --- | --- |
 | `flake.nix` | the three configurations, `nix fmt`, the formatting check, `apps.x86_64-linux.vm` |
-| `configuration.nix` | the minimal system: systemd-boot, the Hungarian keymap (also at the passphrase prompt), flakes, curl, git, msedit. It throws until a hostname is set |
-| `disk-config.nix` | the disko layout, its switches `impermanence`, `luks`, `data`, and `swapSize`. It throws until a disk is set |
+| `configuration.nix` | the minimal system: systemd-boot, the Hungarian keymap (also at the passphrase prompt), flakes, curl, git, msedit. The hostname defaults to `unset`, whose system fails to build |
+| `disk-config.nix` | the disko layout, its switches `impermanence`, `luks`, `data`, and `swapSize`. The disko script throws until a disk is set |
 | `access.nix` | the only personal file: steve with the vermilion and hexley SSH keys, passwordless sudo for wheel; root SSH and passwords off. The work laptop's key is left out on purpose |
-| `hardware-configuration.nix` | a placeholder; a `generic` install overwrites it |
+| `hardware-configuration.nix` | a placeholder that evaluates as x86_64 but fails the build; a `generic` install overwrites it |
 | `vm.nix` | `nix run .#vm`: a QEMU target with Secure Boot in setup mode, a TPM and two disks, booting an installer that takes `access.nix`'s keys. Its state stays in `./vm-state/` |
 
 ## Configurations
@@ -48,7 +48,7 @@ Set them in `flake.nix` and `disk-config.nix` before an install. Afterwards: `gi
 ## Working here
 
 - `nix fmt` (treefmt with alejandra); a Claude Code hook runs it after every Edit and Write. Dependabot updates the inputs. nixpkgs follows `nixos-26.11`, iDN's stable.
-- `nix flake check` fails today: every configuration throws until a hostname and a disk are set (NC-24). Check formatting with `nix build .#checks.x86_64-linux.formatting`.
+- `nix flake check` evaluates the three configurations as committed and builds the formatting check, so it fails only on a real error. The per-machine guards stay out of its way: a missing hostname or hardware configuration fails the system's build, a missing disk the disko script's evaluation, and the check does neither. Building on the target (from hexley, which can't build x86_64-linux), nixos-anywhere formats before it builds the system, so those two stop the install after formatting; the disk stops it before.
 - Work in `~/Projects/idn-primer`. The clone in `~/Projects/move_to_idn/idn-primer` is a read-only reference for the migration docs.
 
 ## Fleet

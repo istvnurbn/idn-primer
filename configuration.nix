@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -14,7 +15,14 @@
     efi.canTouchEfiVariables = true;
   };
 
-  networking.hostName = lib.mkDefault (throw "set networking.hostName for this host in flake.nix");
+  # Each host sets its name in flake.nix. A throw here would also fail
+  # `nix flake check`, which evaluates every configuration, so the default
+  # is a placeholder whose system fails to build: nixos-anywhere stops there.
+  networking.hostName = lib.mkDefault "unset";
+  system.checks = lib.optional (config.networking.hostName == "unset") (pkgs.runCommandLocal "hostname-unset" {} ''
+    echo "set networking.hostName for this host in flake.nix" >&2
+    exit 1
+  '');
 
   # Hungarian keyboard on the console and the initrd's passphrase prompt.
   # Keep equal to iDN's (modules/dendritic.nix).
