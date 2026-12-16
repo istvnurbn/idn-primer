@@ -16,8 +16,6 @@
         {
           # nixos-anywhere logs in as root
           users.users.root.openssh.authorizedKeys.keys = (import ./access.nix).users.users.steve.openssh.authorizedKeys.keys;
-          # The installer's sshd only starts on demand otherwise
-          systemd.services.sshd.wantedBy = nixpkgs.lib.mkForce ["multi-user.target"];
         }
       ];
     })
@@ -46,8 +44,7 @@
       [ -e "$state/main.qcow2" ] || ${qemu}/qemu-img create -q -f qcow2 "$state/main.qcow2" 64G
       [ -e "$state/data.qcow2" ] || ${qemu}/qemu-img create -q -f qcow2 "$state/data.qcow2" 32G
 
-      # The first free port from $1 up. Not 2222 or 2223: known_hosts on
-      # vermilion still holds understudy's old VM keys there.
+      # The first free port from $1 up.
       # shortcut: checked, not reserved, so a port taken right after is a QEMU error; rerun then
       free_port() {
         local port=$1
