@@ -32,7 +32,7 @@ Set them in `flake.nix` and `disk-config.nix` before an install. Afterwards: `gi
 
 | Host | Configuration | Disks | Switches | `swapSize` | Also |
 | --- | --- | --- | --- | --- | --- |
-| vermilion (NC-01) | `generic` | `nvme-CT1000T710SSD8_2536530B906D`, data `nvme-CT2000T710SSD8_2532525EB150` | impermanence, luks, data | `48G` | the Nyx cache line (its kernel is only in Nyx's cache); keep its SSH host keys through `extra/` |
+| vermilion | `generic` | `nvme-CT1000T710SSD8_2536530B906D`, data `nvme-CT2000T710SSD8_2532525EB150` | impermanence, luks, data | `48G` | the Nyx cache line (its kernel is only in Nyx's cache); keep its SSH host keys through `extra/` |
 | semaphore | `hetzner-cloud` | `/dev/sda` | impermanence, luks | `4G` | the IPv6 line, `2a01:4f8:1c1e:96aa::1/64` |
 | parallax (MIGRATION.md 0.3) | `generic` | `nvme-KINGSTON_OM8PGP4512Q-A0_50026B73828A0217`, data `ata-Samsung_SSD_870_EVO_4TB_S758NX0Y105147W` | impermanence, luks, data | `8G` | `--generate-hardware-config`; keep `igc` for the initrd's SSH |
 
@@ -49,7 +49,7 @@ Set them in `flake.nix` and `disk-config.nix` before an install. Afterwards: `gi
 
 - `nix fmt` (treefmt with alejandra); a Claude Code hook runs it after every Edit and Write. Dependabot updates the inputs. nixpkgs follows `nixos-26.11`, iDN's stable.
 - `nix flake check` evaluates the three configurations as committed and builds the formatting check, so it fails only on a real error. The per-machine guards stay out of its way: a missing hostname or hardware configuration fails the system's build, a missing disk the disko script's evaluation, and the check does neither. Building on the target (from hexley, which can't build x86_64-linux), nixos-anywhere formats before it builds the system, so those two stop the install after formatting; the disk stops it before.
-- Work in `~/Projects/idn-primer`. The clone in `~/Projects/move_to_idn/idn-primer` is a read-only reference for the migration docs.
+- Work in `~/Projects/idn-primer`.
 
 ## Fleet
 
